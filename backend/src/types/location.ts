@@ -6,3 +6,8 @@ export interface SantaLocation {
   longitude: number;
   timezone: string;
 }
+
+export interface RouteLocation extends SantaLocation {
+    arrivalUTC: string;
+    arrivalTimestamp: number;
+}
