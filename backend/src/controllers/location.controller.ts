@@ -30,12 +30,12 @@ export const fetchLocationByCountry = async (
 ) => {
     try {
         const locations = await getLocations();
-        const countryCode = req.params.countryCode?.toLowerCase();
+        const countryCode = req.params.countryCode;
         // return res.status(200).json({
         //     debugCountryCode: countryCode
         // });
         const exactLocations = locations.filter(
-            (l) => l.countryCode.toLowerCase() === countryCode
+            (l) => l.countryCode === countryCode
         );
 
         if (exactLocations.length === 0) {
