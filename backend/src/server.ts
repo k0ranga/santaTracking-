@@ -9,7 +9,8 @@ const PORT = 5000;
 
 app.use(cors());
 app.use(express.json());
-
+const currentTime = Date.now();
+console.log("asdasd",currentTime);
 app.use("/api/locations", locationRoutes);
 app.use("/api/route", timezoneRoutes);
 app.listen(PORT, () => {
