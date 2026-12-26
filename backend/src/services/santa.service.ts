@@ -6,9 +6,9 @@ export const getSantaLocation = async (
 ) => {
     const route = await getChronologicalRoute(year);
 
-    const totalCountries = route.length;
+    const totalStops = route.length;
 
-    if (totalCountries === 0) {
+    if (totalStops === 0) {
         return {
             status: "EMPTY_ROUTE",
             currentTime,
@@ -16,15 +16,15 @@ export const getSantaLocation = async (
             santaLong: null,
             previousDestination: null,
             nextDestination: null,
-            countriesVisited: 0,
-            totalCountries,
+            stopsVisited: 0,
+            totalStops,
             segmentProgress: 0,
             overallProgress: 0
         };
     }
 
     const startTime = route[0]!.arrivalTimestamp;
-    const endTime = route[totalCountries - 1]!.arrivalTimestamp;
+    const endTime = route[totalStops - 1]!.arrivalTimestamp;
 
     const nextIndex = route.findIndex(
         it => it.arrivalTimestamp > currentTime
@@ -38,15 +38,15 @@ export const getSantaLocation = async (
             santaLong: null,
             previousDestination: null,
             nextDestination: route[0]!,
-            countriesVisited: 0,
-            totalCountries,
+            stopsVisited: 0,
+            totalStops,
             segmentProgress: 0,
             overallProgress: 0
         };
     }
 
     if (nextIndex === -1) {
-        const lastStop = route[totalCountries - 1]!;
+        const lastStop = route[totalStops - 1]!;
 
         return {
             status: "COMPLETED",
@@ -55,8 +55,8 @@ export const getSantaLocation = async (
             santaLong: lastStop.longitude,
             previousDestination: lastStop,
             nextDestination: null,
-            countriesVisited: totalCountries,
-            totalCountries,
+            stopsVisited: totalStops,
+            totalStops,
             segmentProgress: 1,
             overallProgress: 1
         };
@@ -93,8 +93,8 @@ export const getSantaLocation = async (
         santaLong,
         previousDestination,
         nextDestination,
-        countriesVisited: nextIndex,
-        totalCountries,
+        stopsVisited: nextIndex,
+        totalStops,
         segmentProgress,
         overallProgress
     };
